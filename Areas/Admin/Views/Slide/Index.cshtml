@@ -1,0 +1,64 @@
+﻿@using Bilet15Exam.Models
+@{
+    int count = 0;
+}
+<div class="col-lg-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Add Slide</h4>
+           <a asp-action="create" class="btn btn-success">Add Slide</a>
+
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>
+                                No
+                            </th>
+                            <th>
+                                 Image
+                            </th>
+                            <th>
+                               Name
+                            </th>
+                            <th>
+                                Job
+                            </th>
+                            <th>
+                                Settings
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (Slide slide in Model)
+                        {
+                            count++;
+                            <tr>
+                                
+                                <td class="py-1">
+                                   @count
+                                </td>
+                                <td>
+                                    <img src="~/assets/images/@slide.Image" class="img-circle img-responsive" alt="team img">
+                                </td>
+                                <td>
+                                    @slide.Name
+                                </td>
+                                <td>
+                                   @slide.Job
+                                </td>
+                                <td>
+                                    <a asp-action="Update" asp-route-id="@slide.Id" class="btn btn-warning"><i class="mdi mdi-auto-fix"></i></a>
+                                    <a asp-action="Detail" asp-route-id="@slide.Id" class="btn btn-primary"><i class="mdi mdi-border-color"></i></a>
+                                    <a asp-action="Delete" asp-route-id="@slide.Id" class="btn btn-danger"><i class="mdi mdi-box-cutter"></i></a>
+                                </td>
+                                
+                            </tr>
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,44 @@
+﻿@using Bilet15Exam.ViewModels
+@model UpdateVM
+<div class="row">
+
+    <div class="col-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Add Slide</h4>
+
+                <form class="forms-sample" method="post" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <img src="~/assets/images/@Model.Image" class="img-circle img-responsive" alt="@Model.Image">
+                        <input asp-for="@Model.Image" type="hidden"/>
+                       
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleInputName1">Image</label>
+                        <input asp-for="Photo" class="form-control" id="exampleInputName1" placeholder="Image">
+                        <span asp-validation-for="Photo" style="color:red"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleInputName1">Name</label>
+                        <input asp-for="Name" class="form-control" id="exampleInputName1" placeholder="Name">
+                        <span asp-validation-for="Name" style="color:red"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleInputName1">Job</label>
+                        <input asp-for="Job" class="form-control" id="exampleInputName1" placeholder="Job">
+                        <span asp-validation-for="Job" style="color:red"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleInputName1">Description</label>
+                        <input asp-for="Description" class="form-control" id="exampleInputName1" placeholder="Description">
+                        <span asp-validation-for="Description" style="color:red"></span>
+                    </div>
+
+
+                    <button type="submit" class="btn btn-primary me-2">Submit</button>
+                    <button class="btn btn-light">Cancel</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
